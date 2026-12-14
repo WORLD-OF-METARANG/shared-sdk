@@ -1,0 +1,48 @@
+{
+  "name": "@world-of-metarang/shared-sdk",
+  "version": "1.0.0",
+  "description": "Official Shared TypeScript SDK for WORLD-OF-METARANG: Typed Contracts, Browser Web3 Core (viem + wagmi v2) & Time-Tunnel OAuth 2.1 SSO",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts/index.d.ts",
+      "import": "./dist/contracts/index.js"
+    },
+    "./web3": {
+      "types": "./dist/web3/index.d.ts",
+      "import": "./dist/web3/index.js"
+    },
+    "./sso": {
+      "types": "./dist/sso/index.d.ts",
+      "import": "./dist/sso/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "pretest": "npm run build",
+    "test": "node --test tests/sdk.test.mjs",
+    "sync:contracts": "node scripts/sync-contracts.mjs"
+  },
+  "dependencies": {
+    "@wagmi/core": "^2.16.0",
+    "viem": "^2.22.0",
+    "wagmi": "^2.14.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
