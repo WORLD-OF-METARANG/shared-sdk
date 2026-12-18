@@ -77,3 +77,29 @@ test("Time-Tunnel OAuth 2.1 + PKCE (S256) client builds RFC-compliant authorizat
   assert.equal(tokenSet.accessToken, "tok_live_abc");
   assert.equal(tokenSet.citizen?.citizenId, "HM-2000001");
 });
+
+import {
+  ABI_BUNDLE_SHA256,
+  DEFAULT_LOCALE,
+  I18N_BUNDLE_SHA256,
+  LOCALE_REGISTRY,
+  SUPPORTED_LOCALES,
+  getLocaleMetadata,
+  isRtlLocale,
+  isSupportedLocale,
+} from "../dist/i18n/index.js";
+
+test("shared-sdk exports synchronized 7-language i18n registry and ABI bundle digests", () => {
+  assert.equal(DEFAULT_LOCALE, "fa");
+  assert.deepEqual(SUPPORTED_LOCALES, ["fa", "en", "ar", "ru", "zh", "tr", "ja"]);
+  assert.equal(LOCALE_REGISTRY.length, 7);
+  assert.match(I18N_BUNDLE_SHA256, /^[a-f0-9]{64}$/);
+  assert.match(ABI_BUNDLE_SHA256, /^[a-f0-9]{64}$/);
+  assert.equal(isRtlLocale("fa"), true);
+  assert.equal(isRtlLocale("ar"), true);
+  assert.equal(isRtlLocale("en"), false);
+  assert.equal(isSupportedLocale("ja"), true);
+  assert.equal(isSupportedLocale("de"), false);
+  assert.equal(getLocaleMetadata("fa").dir, "rtl");
+});
+
